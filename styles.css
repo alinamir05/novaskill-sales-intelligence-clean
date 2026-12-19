@@ -1,0 +1,698 @@
+@font-face {
+  font-family: Onest;
+  src: url('./fonts/onest-cyrillic.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Onest;
+  src: url('./fonts/onest-latin.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --ink: #2a1723;
+  --text: #665862;
+  --bg: #f8f6f5;
+  --surface: #fff;
+  --plum: #4a1030;
+  --berry: #b11959;
+  --hover: #901044;
+  --accent: #ffbc5f;
+  --hot: #c94b08;
+  --green: #19623e;
+  --amber: #835000;
+  --red: #ab2623;
+  --line: #e6dfe2;
+  --soft: #f5f1f2;
+  --ease: cubic-bezier(.23,1,.32,1);
+  --header: 74px;
+  --gap: 22px;
+  --pad: 28px;
+  font: 400 100%/1.5 Onest, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  scroll-padding-top: calc(var(--header) + 18px);
+  -webkit-text-size-adjust: 100%;
+  accent-color: var(--berry);
+  scrollbar-color: #bca9b1 var(--bg);
+}
+* { box-sizing: border-box }
+body,h1,h2,h3,p,figure,dl,dd,ol,fieldset { margin: 0 }
+fieldset,ol { padding: 0; border: 0; min-width: 0 }
+a { color: inherit; text-decoration: none }
+button,input { color: inherit; font: inherit; margin: 0; padding: 0; border: none; background: none }
+button,a,summary,label:has(input),input { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none }
+a,button,summary { transition: color .16s ease, background-color .16s ease, transform .16s var(--ease) }
+button:disabled { cursor: default; opacity: .38 }
+button:enabled:active,.primary:active { transform: scale(.97) }
+:focus-visible { outline: 3px solid var(--berry); outline-offset: 4px }
+section:focus { outline: none }
+.deep :focus-visible { outline-color: var(--accent) }
+::selection { color: white; background: var(--berry) }
+h1,h2,h3 { text-wrap: balance; font-weight: 650; line-height: 1.18; letter-spacing: -.03em }
+h1 { font-size: 2.5rem; letter-spacing: -.04em }
+h2 { font-size: 1.5rem }
+h3 { font-size: 1.0625rem; letter-spacing: -.018em }
+strong,b,dd { font-weight: 650 }
+main { font-variant-numeric: tabular-nums }
+p { text-wrap: pretty }
+p,dt,.key { color: var(--text) }
+.sub { font-size: .9375rem }
+.sr,.symbols,.skip:not(:focus) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  white-space: nowrap; clip-path: inset(50%); padding: 0; border: 0
+}
+.skip:focus { background: white; padding: 14px; position: fixed; top: 8px; left: 8px; z-index: 20 }
+.icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.icon-button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9px }
+.wrap { width: min(1232px, 91%); margin-inline: auto }
+header { background: var(--surface); position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 0 var(--line) }
+.topbar,nav,.brand,.date,nav a,.primary,footer a,.roster-head a,.key,.time,.median span,summary,.number-row,.steppers {
+  display: flex; align-items: center
+}
+.topbar { height: var(--header); justify-content: space-between; gap: 20px }
+.brand { gap: 8px; font-size: 1.5rem; letter-spacing: -.04em; font-weight: 760; min-height: 44px }
+.brand small { color: var(--text); font-weight: 500; font-size: .875rem; letter-spacing: -.01em; margin-left: 7px; padding-left: 15px; border-left: 1px solid #d6cdd1 }
+nav { gap: 28px; height: 100% }
+nav a,.date { font-weight: 500; font-size: .9375rem; letter-spacing: -.012em; white-space: nowrap; color: var(--text) }
+nav a { position: relative; height: 100%; min-height: 44px; min-width: 44px; justify-content: center }
+nav [aria-current] { color: var(--berry); font-weight: 650 }
+nav [aria-current]::after { content: ''; position: absolute; inset: auto 0 -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--berry) }
+.date { gap: 9px; color: var(--ink) }
+#menu { display: none }
+
+/* Обзор и схема штатных мест */
+.overview { display: grid; grid-template-columns: 1.22fr 1fr; align-items: center; gap: 3.5%; padding-block: 32px 28px }
+.lead p { font-size: 1rem; margin: 10px 0 0; line-height: 1.45 }
+
+[data-median] { white-space: nowrap }
+.primary { display: inline-flex; gap: 18px; padding: 12px 19px; min-height: 48px; color: white; background: var(--berry); font-size: .9375rem; font-weight: 600; border-radius: 10px }
+.primary .icon { width: 18px }
+.deep { background: var(--plum); color: white; border-radius: 16px }
+.deep p { color: #e7d2dc }
+.roster { padding: 20px var(--pad) 22px; display:flex; flex-direction:column; justify-content:space-between; align-self:stretch }
+.roster-head,.section-head,.status-line,footer,.median,.number-row,.capacity>div:first-child,.scale {
+  display: flex; justify-content: space-between; gap: 12px; align-items: center
+}
+.roster-head { margin: -5px 0 8px }
+.roster-head h2 { font-size: 1.1875rem; letter-spacing: -.02em }
+.roster-head a { min-height: 44px; gap: 5px; font-size: .875rem; color: #ffdaaa; font-weight: 550; white-space: nowrap }
+.roster-head .icon { width: 16px }
+.roster-row { display: grid; grid-template-columns: 2.15rem 9.5rem 1fr; gap: 10px; align-items: center; min-height: 39px }
+.roster-row b { font-size: 1.625rem; line-height: 1.25; letter-spacing: -.03em; font-weight: 610 }
+.roster-row span { font-size: .9375rem; color: #fff5f7 }
+.slots { display: flex; gap: 5px }
+.slots i { flex: 1; background: var(--accent); height: 22px; border-radius: 3px }
+.slots .vacant { background: #763755 }
+.slots .extra { background: repeating-linear-gradient(-50deg,var(--accent) 0 3px,transparent 3px 6px); border: 1px solid var(--accent) }
+.roster-note { margin-top: 12px; font-size: .8125rem }
+
+/* Динамика и скорость ответа */
+.insights { display: grid; grid-template-columns: 1.58fr 1fr; gap: var(--gap); align-items: stretch }
+.panel { padding: var(--pad); background: var(--surface); border-radius: 16px; border: 1px solid var(--line); min-width: 0 }
+main > section:not(.overview) { margin-top: var(--gap) }
+.traffic,.service { display: flex; flex-direction: column }
+.insights:has(details[open]) { align-items: start }
+.traffic .section-head,.funnel .section-head { margin-top: -6px }
+.switch { display: inline-flex; padding: 3px; border-radius: 11px; background: var(--soft); gap: 2px }
+.switch label { position: relative; display: flex; flex: 1 1 auto }
+.switch input { position: absolute; opacity: 0; width: 100%; height: 100% }
+.switch span {
+  display: grid; place-items: center; width: 100%; color: var(--text);
+  font-weight: 550; font-size: .875rem; letter-spacing: -.008em; padding: 0 16px; min-height: 44px;
+  border-radius: 8px; white-space: nowrap; transition: background-color .16s ease, color .16s ease
+}
+.switch :checked + span { background: white; color: var(--berry); box-shadow: 0 1px 4px #48182b26; font-weight: 650 }
+.switch :focus-visible + span { outline: 3px solid var(--berry); outline-offset: 1px }
+.flow-kpis { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; margin: 22px 0 12px }
+.flow-kpis > div + div { border-left: 1px solid var(--line); padding-left: 22px }
+.key { gap: 9px; font-size: .9375rem; letter-spacing: -.01em }
+.dot,.square { display: block; flex: none; width: 10px; height: 10px; background: var(--berry); border-radius: 100% }
+.square { border-radius: 2px; background: var(--hot) }
+.metric { display: flex; gap: 12px; align-items: baseline; margin-top: 2px; color: var(--text); font-size: .875rem }
+.metric b { font-size: 2.25rem; line-height: 1.22; color: var(--ink); letter-spacing: -.035em }
+.metric strong { color: var(--green); font-weight: 600 }
+.traffic figure { flex: 1; display: flex; flex-direction: column; justify-content: center }
+.plot { font-size: 1rem; height: 12.125em; min-width: 0; margin-top: 6px; color: var(--berry) }
+#chart svg { display: block; overflow: visible }
+#chart text { font-size: .8125rem; font-weight: 500; fill: var(--text) }
+#chart .month,.point text { text-anchor: middle }
+#chart .month { font-size: .875rem }
+#chart .selected { fill: currentColor; font-weight: 700 }
+.gridline { stroke: #e8e1e4; stroke-dasharray: 4 4 }
+.gridline:first-child { stroke-dasharray: none }
+.guide { stroke: currentColor; stroke-dasharray: 4 4; opacity: 0 }
+.guide.active { opacity: .63 }
+.halo { opacity: 0; stroke: none }
+.series { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round }
+.hot { color: var(--hot) }
+.point { fill: white; stroke: currentColor; stroke-width: 2.5 }
+#chart .point text { stroke: none; fill: var(--ink); font-size: .9375rem; font-weight: 650 }
+.picked { fill: currentColor }
+.picked .halo { opacity: .16; stroke: none }
+figcaption,.launch p,.contractor-data p { font-size: .8125rem; color: var(--text) }
+.launch { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 21px }
+.launch p { margin-top: 5px }
+.launch dl { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 12px; margin-top: 13px }
+.launch dl div,.results div { display: flex; flex-direction: column-reverse; justify-content: flex-end }
+.launch dt { font-size: .8125rem }
+.launch dd { font-size: 1.375rem; letter-spacing: -.03em }
+.launch small { color: var(--text); font-size: .8125rem; font-weight: 500; letter-spacing: 0; margin-left: 3px }
+.service h2 { margin: 3px 0 }
+.evening { margin: auto; padding: 16px 0 20px; text-align: center }
+.dial { position: relative; width: min(252px, 90%); margin: auto }
+.dial svg { display: block; width: 100% }
+.dial strong { position: absolute; inset: auto 0 -3px; font-size: 3rem; line-height: 1.12; letter-spacing: -.04em }
+.time { justify-content: center; gap: 6px; margin: 9px 0 2px; color: var(--ink); font-size: 1rem; font-weight: 600; letter-spacing: -.015em }
+.time .icon { color: var(--berry); width: 18px }
+#remainder { font-size: .875rem }
+.responses { border-top: 1px solid var(--line); padding-block: 19px; font-size: .9375rem }
+.median span { gap: 7px; font-size: .9375rem; font-weight: 550; letter-spacing: -.016em }
+.median .icon { color: var(--berry) }
+.median b { color: var(--berry); font-size: 1.5rem; letter-spacing: -.035em }
+#rates div,#team-list div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 10px }
+#rates dd { font-size: 1.0625rem }
+#automation { font-size: .875rem; border-radius: 9px; background: #faf4f6; padding: 13px 15px; margin-top: 14px }
+#automation b { color: var(--plum) }
+summary { gap: 8px; font-size: .9375rem; font-weight: 580; min-height: 48px; list-style: none }
+summary::-webkit-details-marker { display:none }
+summary .arrow { margin-left: auto; transition: transform .18s var(--ease) }
+details[open] .arrow { transform: rotate(180deg) }
+#contractor { border-top: 1px solid var(--line); padding-top: 9px; margin-bottom: -11px }
+#contractor summary > :first-child { color: var(--berry) }
+#team-count { font-weight: 500; color: var(--text); white-space: nowrap }
+#team-list { font-size: .9375rem }
+#team-list dd { white-space: nowrap }
+.contractor-data p { margin: 14px 0 10px }
+
+
+/* Воронка */
+.funnel { --series: var(--berry) }
+.funnel[data-segment=hot] { --series: var(--hot) }
+.funnel-body,.staff-grid,.decision { display: grid; grid-template-columns: 1.58fr 1fr; gap: 48px; align-items: center }
+.funnel-body { margin-top: 16px }
+#stages { margin-top: 14px; list-style: none }
+#stages li { display: grid; grid-template-columns: 46% 1fr 2.375rem; gap: 12px; align-items: center; padding: 8px 0; font-size: .9375rem }
+#stages b { text-align: right; font-size: 1.0625rem }
+.bar,.meter { position: relative; height: 15px; border-radius: 4px; background: var(--soft) }
+.bar i,.meter i { display: block; width: 100%; height: 100%; background: var(--series); border-radius: inherit; transform-origin: left center }
+.bar i { transition: transform .2s var(--ease), background-color .16s ease }
+.comparison { padding: 8px 0 8px 32px; border-left: 1px solid var(--line) }
+.comparison p { font-size: .9375rem; line-height: 1.55 }
+
+/* Планирование смены */
+.staff { --state: var(--amber) }
+.staff[data-status=deficit] { --state: var(--red) }
+.staff[data-status=reserve] { --state: var(--green) }
+.staff-grid { grid-template-columns: 1fr 1.1fr; margin-top: 29px }
+.control,.simulation { min-width: 0 }
+.number-row label { font-size: 1.125rem; letter-spacing: -.018em; font-weight: 600 }
+.steppers .icon-button { border: 1px solid #a68d98; color: var(--berry); background: white }
+.steppers output { font-size: 1.5rem; width: 56px; text-align: center; font-weight: 650 }
+#managers {
+  appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin-top: 8px;
+  background: linear-gradient(to right, var(--berry) var(--fill), #ddd3d8 var(--fill)) center / calc(100% - 24px) 6px no-repeat;
+  touch-action: pan-y
+}
+#managers::-webkit-slider-thumb {
+  appearance: none; width: 24px; height: 24px; border-radius: 50%; background: white; border: 6px solid var(--berry); box-shadow: 0 1px 5px #44102033
+}
+#managers::-moz-range-thumb {
+  width: 12px; height: 12px; border-radius: 50%; background: white; border: 6px solid var(--berry); box-shadow: 0 1px 5px #44102033
+}
+.ticks { display: flex; justify-content: space-between; font-size: .8125rem; color: var(--text); margin-top: -3px }
+.ticks span { width: 24px; text-align: center }
+.status-line { margin: 22px 0 5px; font-size: 1.125rem; color: var(--state); letter-spacing: -.02em }
+.status-line b { white-space: nowrap }
+#scenario-note { min-height: 3em }
+.simulation { padding: 25px; border-radius: 12px; background: #f9f6f7 }
+.results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px }
+.results dt { font-size: .875rem }
+.results dd { font-size: 1.75rem; letter-spacing: -.03em }
+.capacity { margin-top: 22px; font-size: .9375rem }
+.capacity b { font-size: 1.0625rem }
+.meter { height: 12px; margin-block: 12px; background: #e6dce1 }
+.meter i { background: var(--state) }
+.meter em { position: absolute; width: 2px; left: var(--target); top: -5px; bottom: -5px; background: var(--ink); box-shadow: 0 0 0 1px white }
+.scale { position: relative; color: var(--text); font-size: .8125rem }
+#target { position: absolute; left: var(--target); transform: translateX(-50%); white-space: nowrap; color: var(--ink); font-weight: 600 }
+.math { margin: 22px 0 -12px; padding-top: 6px; border-top: 1px solid var(--line) }
+.math summary { font-size: 1rem }
+#calculation { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin: 12px 0 16px }
+#calculation div { display: flex; flex-direction: column; gap: 3px }
+#calculation div + div { border-left: 1px solid var(--line); padding-left: 25px }
+#calculation b { font-size: 1.375rem; letter-spacing: -.02em }
+#calculation span { font-size: .9375rem }
+#calculation small,#reserve-note { font-size: .875rem; color: var(--text) }
+#reserve-note { margin-bottom: 9px }
+
+/* Рекомендация */
+.decision { grid-template-columns: 1fr 1.3fr; align-items: start; padding: 36px; gap: 8% }
+.decision h2 { font-size: 1.9375rem; margin-bottom: 14px }
+.decision p { line-height: 1.55 }
+.decision details { margin-top: 14px }
+.decision summary { color: #ffdaaa; width: fit-content }
+.decision details p { margin: 8px 0; font-size: .875rem }
+.plan { list-style: none; counter-reset: step }
+.plan li { position: relative; padding-left: 50px; counter-increment: step }
+.plan li + li { margin-top: 20px }
+.plan li:before { content: counter(step); content: counter(step) / ""; position: absolute; left: 0; top: 0; display: grid; width: 33px; height: 33px; place-items: center; border-radius: 50%; background: var(--accent); color: var(--plum); font-size: 1rem; font-weight: 700 }
+.plan b { font-size: 1.0625rem; letter-spacing: -.012em; font-weight: 600 }
+.plan p { margin-top: 3px; font-size: .9375rem }
+footer { font-size: .875rem; padding: 25px 0 calc(32px + env(safe-area-inset-bottom)) }
+footer a { color: var(--berry); gap: 7px; font-weight: 600; min-height: 44px }
+footer .icon { width: 18px }
+@media (hover:hover) and (pointer:fine) {
+  nav a:hover,summary:hover { color: var(--berry) }
+  .primary:hover { background: var(--hover) }
+  .roster-head a:hover,.decision summary:hover { color: white }
+  .switch label:hover span,.icon-button:enabled:hover { background: #fce6ed; color: var(--hover) }
+  .switch label:hover :checked + span { background: white }
+  footer a:hover { text-decoration: underline; text-underline-offset: 4px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not(:has(:focus-visible)) { scroll-behavior: smooth }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { transition: none !important }
+  button:enabled:active,.primary:active { transform: none }
+}
+@media (prefers-contrast:more) {
+  :root { --text: #3a2630; --line: #93828b }
+  .switch :checked + span { outline: 1px solid currentColor }
+}
+@media (forced-colors:active) {
+  .switch :checked + span { border: 2px solid ButtonText }
+  .slots i,.meter i,.bar i,#managers { forced-color-adjust:none }
+  #managers { appearance: auto; forced-color-adjust:auto }
+  nav [aria-current] { text-decoration: underline }
+}
+
+@media (max-width: 76.25em) {
+  :root { --pad: 22px; --gap: 18px }
+  .wrap { width: 94% }
+  nav { gap: 20px }
+  .brand small { display: none }
+  h1 { font-size: 2.125rem }
+  .overview { grid-template-columns: 1.15fr 1fr; gap: 24px }
+  .lead p { font-size: 1rem }
+  .roster-row { grid-template-columns: 2.15rem 8.875rem 1fr; gap: 7px }
+  .roster-row span { font-size: .875rem }
+  .slots { gap: 3px }
+  .insights { grid-template-columns: 1.46fr 1fr }
+  .median { gap: 7px }
+  .median span { font-size: .875rem }
+  .median b { font-size: 1.1875rem }
+  .flow-kpis > div + div { padding-left: 18px }
+  .flow-kpis { gap: 12px }
+  .key { font-size: .875rem }
+  .metric { gap: 8px; font-size: .8125rem }
+  .switch span { padding-inline: 13px }
+  .results dd { font-size: 1.5rem }
+  .staff-grid,.funnel-body { gap: 32px }
+  .funnel-body { grid-template-columns: 1.5fr 1fr }
+  .comparison { padding-left: 24px }
+  #stages li { grid-template-columns: 49% 1fr 40px }
+  .launch dl { grid-template-columns: repeat(3,1fr) }
+}
+@media (max-width: 62.5em) {
+  nav { gap: 14px }
+  nav a,.date { font-size: .875rem }
+  .overview { grid-template-columns: 1fr 1fr }
+  .roster-row { grid-template-columns: 2.15rem 8.375rem 1fr }
+  .roster-row span { font-size: .8125rem }
+  .insights { grid-template-columns: 1.35fr 1fr }
+  .metric { flex-wrap: wrap; row-gap: 2px }
+  .section-head h2 { font-size: 1.375rem }
+  .switch span { padding-inline: 10px }
+  .median .icon { display: none }
+  .number-row label { font-size: 1rem }
+  .simulation { padding: 18px }
+  .results dd { font-size: 1.375rem }
+  .results dt { font-size: .8125rem }
+  .staff .section-head { align-items: start; flex-direction: column; gap: 8px }
+}
+@media (max-width: 56.25em) {
+  :root { --header: 66px; --pad: 24px }
+  .wrap { width: calc(100% - 48px) }
+  .topbar { gap: 16px }
+  .brand small { display: block }
+  .date { margin-left: auto }
+  #menu { display: grid; margin-right: -9px }
+  nav { display: none; position: absolute; background: white; inset: 100% 0 auto; padding: 10px 24px 18px; height: auto; gap: 1px; border-top: 1px solid var(--line); box-shadow: 0 15px 20px #48182b1a; max-height: calc(100dvh - var(--header)); overflow-y: auto }
+  nav.open { display: grid; grid-template-columns: 1fr 1fr }
+  nav a { height: auto; justify-content: flex-start; padding: 6px 12px; font-size: 1rem; border-radius: 8px }
+  nav [aria-current] { background: #faeff3 }
+  nav [aria-current]::after { display: none }
+  .overview { grid-template-columns: 1fr 1.05fr; padding-block: 26px 20px; gap: 20px }
+  .lead p { font-size: .9375rem }
+  h1 { font-size: 2rem }
+  .roster { padding: 15px 20px 19px }
+  .roster-head { gap: 6px; margin-bottom: 5px }
+  .roster-head h2 { font-size: 1rem }
+  .roster-head a { font-size: .8125rem; gap: 3px }
+  .roster-row { grid-template-columns: 1fr 2rem; gap: 2px 6px; margin-bottom: 6px }
+  .roster-row b { text-align: right; grid-column: 2; grid-row: 1; font-size: 1.1875rem }
+  .roster-row span { font-size: .875rem }
+  .slots { gap: 5px; grid-column: 1/-1 }
+  .slots i { height: 13px; border-radius: 2px }
+  .roster-note { margin-top: 11px }
+  .insights,.staff-grid { grid-template-columns: 1fr }
+  .flow-kpis { gap: 22px }
+  .flow-kpis > div + div { padding-left: 22px }
+  .switch span { padding-inline: 16px; min-height: 44px }
+  .service { display: grid; grid-template-columns: 1fr 1.25fr; gap: 12px 28px; align-items: center }
+  .service h2,.service details { grid-column: 1/-1 }
+  .service .responses { border-top: 0; padding-block: 8px }
+  .time { font-size: .9375rem }
+  .funnel-body { grid-template-columns: 1.4fr 1fr; gap: 24px }
+  #stages li { grid-template-columns: 1fr 2.375rem; gap: 6px; padding-block: 6px }
+  #stages .bar { grid-row: 2; grid-column: 1/-1; height: 10px }
+  .staff-grid { gap: 14px; margin-top: 18px }
+  .number-row label { font-size: 1.125rem }
+  #scenario-note { min-height: 0 }
+  .simulation { padding: 24px }
+  .results dd { font-size: 1.5rem }
+  #calculation { gap: 12px }
+  #calculation div + div { padding-left: 12px }
+  #calculation span { font-size: .875rem }
+  .decision { grid-template-columns: 1fr; padding: 26px; gap: 24px }
+  .decision details { margin-top: 4px }
+}
+@media (max-width: 45.0em) {
+  :root { --gap: 16px; --pad: 20px }
+  .wrap { width: calc(100% - 36px) }
+  .brand small { display: none }
+  .overview { grid-template-columns: 1fr; gap: 22px; padding-bottom: 16px }
+  .roster { padding: 16px 21px 20px }
+  .roster-head h2 { font-size: 1.125rem }
+  .roster-row { grid-template-columns: 2.15rem 9.0625rem 1fr; margin-bottom: 0 }
+  .roster-row b { text-align: left; grid-column: auto; grid-row: auto; font-size: 1.5rem }
+  .slots { grid-column: auto; gap: 4px }
+  .slots i { height: 19px }
+  .service { display: flex; align-items: stretch; gap: 0 }
+  .median .icon { display: block }
+  .service .responses { border-top: 1px solid var(--line); padding-block: 18px }
+  .funnel-body { grid-template-columns: 1fr; gap: 20px }
+  .comparison { padding: 20px 0 0; border-top: 1px solid var(--line); border-left: none }
+  .section-head { flex-wrap: wrap }
+  .switch span { padding-inline: 11px }
+  .flow-kpis { gap: 12px }
+  .flow-kpis > div + div { padding-left: 16px }
+  #calculation { grid-template-columns: 1fr 1fr; gap: 18px 12px }
+  #calculation div:nth-child(odd) { padding-left: 0; border: 0 }
+  .decision { padding: 24px; gap: 18px }
+  footer { font-size: .8125rem }
+}
+@media (max-width: 35.0em) {
+  :root { --header: 60px; --pad: 18px }
+  .wrap { width: auto; margin-left: max(16px, env(safe-area-inset-left)); margin-right: max(16px, env(safe-area-inset-right)) }
+  .topbar { gap: 6px }
+  .brand { font-size: 1.1875rem; gap: 5px }
+  .brand img { width: 30px; height: auto }
+  .date { font-size: .75rem; letter-spacing: -.025em }
+  .date .icon { display: none }
+  .overview { padding-top: 24px }
+  h1 { font-size: 1.875rem; line-height: 1.1; max-width: 19ch; text-wrap: balance }
+  .lead p { line-height: 1.5; margin-top: 12px }
+  .primary { width: 100%; justify-content: center; gap: 12px }
+  .panel,.deep { border-radius: 14px }
+  .roster { padding: 14px var(--pad) 16px }
+  .roster-head h2 { font-size: 1rem; max-width: 16ch }
+  .roster-head a { font-size: .8125rem }
+  .roster-row { grid-template-columns: 1fr 2rem; gap: 3px 6px; margin-bottom: 6px }
+  .roster-row b { text-align: right; grid-column: 2; grid-row: 1; font-size: 1.125rem }
+  .slots { gap: 4px; grid-column: 1/-1 }
+  .slots i { height: 13px }
+  .roster-note { margin-top: 12px; line-height: 1.4 }
+  h2,.section-head h2 { font-size: 1.3125rem }
+  .section-head { align-items: stretch; flex-direction: column; gap: 15px }
+  .traffic .section-head,.funnel .section-head { margin-top: 2px }
+  .switch span { padding-inline: 6px }
+  #segment span { font-size: .8125rem; padding-inline: 5px }
+  .flow-kpis { gap: 10px; margin: 18px 0 4px }
+  .key { font-size: .8125rem; gap: 6px; line-height: 1.35; align-items: baseline; max-width: 18ch }
+  .key i { width: 8px; height: 8px }
+  .metric { font-size: .875rem }
+  .metric b { display: block; font-size: 1.875rem; margin-block: 3px 1px }
+  .flow-kpis > div + div { padding-left: 12px }
+  
+  #chart .month { font-size: .8125rem }
+  #chart .point text { font-size: .875rem }
+  .launch dl { display: flex; flex-direction: column; gap: 8px }
+  .launch dl div { display: grid; grid-template-columns: 5.125rem 1fr; align-items: baseline; gap: 8px }
+  .launch dd { grid-row: 1; grid-column: 1; font-size: 1.0625rem; min-width: 5.125rem; white-space: nowrap }
+  .launch small { font-size: .75rem; margin: 0 }
+  .median span { font-size: .875rem; max-width: 17ch; line-height: 1.3 }
+  .median b { font-size: 1.125rem }
+  #rates,summary,#team-list,.sub,.comparison p,.plan p,.decision p { font-size: .875rem }
+  #contractor summary { gap: 6px; font-size: .8125rem }
+  #contractor summary .icon { width: 18px }
+  .time { font-size: .875rem; gap: 4px }
+  #stages li { font-size: .875rem; line-height: 1.3 }
+  .number-row { gap: 8px }
+  .number-row label { font-size: .9375rem; line-height: 1.25 }
+  .steppers output { width: 42px; font-size: 1.25rem }
+  .status-line { font-size: 1rem; margin-top: 18px; gap: 4px }
+  .simulation { padding: 16px 12px; margin-inline: -4px }
+  .results { grid-template-columns: 1.1fr 1fr 1fr; gap: 8px }
+  .results div { justify-content: flex-end }
+  .results dd { font-size: 1.125rem; white-space: nowrap }
+  .results dt { font-size: .75rem }
+  .math summary { font-size: .9375rem }
+  #calculation span { font-size: .8125rem }
+  #calculation b { font-size: 1.125rem }
+  #calculation small,#reserve-note { font-size: .8125rem }
+  .decision { padding: 22px var(--pad); gap: 16px }
+  .decision h2 { font-size: 1.5rem }
+  .plan li { padding-left: 38px }
+  .plan li::before { width: 27px; height: 27px; font-size: .875rem }
+  .plan b { font-size: 1rem }
+  .plan li + li { margin-top: 16px }
+  footer { align-items: start; gap: 6px; font-size: .75rem }
+  footer a { flex-shrink: 0 }
+}
+@media (max-width: 22.4375em) {
+  :root { --pad: 14px }
+  .date { white-space: normal; max-width: 12ch; text-align: right; line-height: 1.2 }
+  #segment span { white-space: normal; line-height: 1.2; text-align: center }
+  #team-count { display: none }
+  .results { gap: 6px }
+  .results dd { font-size: 1rem }
+  .median .icon { display: none }
+}
+
+/* Сохраняем подписи при увеличенном базовом шрифте браузера. */
+@media (max-width: 18em) {
+  .results { grid-template-columns: 1fr }
+  .results div { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 8px }
+  .launch dl div { grid-template-columns: 1fr; gap: 2px }
+  .launch dl { gap: 12px }
+  .steppers output { width: 1.8em }
+  .flow-kpis { grid-template-columns: minmax(0,1fr) }
+  .flow-kpis > div + div { border: none; padding: 0 }
+  .metric { display: flex; align-items: baseline }
+  .key { max-width: none }
+  .ticks span:nth-child(even) { display:none }
+  .date { font-size: .625rem }
+  .brand { font-size: 1rem }
+  .brand img { width: 24px }
+  .number-row,.status-line,.median,.roster-head,footer { flex-wrap: wrap }
+  .median span { max-width: none }
+  .roster-head { gap: 0 }
+  .roster-head h2 { max-width: none }
+  .roster-row { grid-template-columns: 1fr 2rem }
+  .switch span { white-space: normal; text-align: center }
+  #calculation { grid-template-columns: 1fr }
+  #calculation div + div { padding-left: 0; border-left: none }
+  .dial strong { font-size: 2.25rem }
+  .time { align-items: baseline }
+  #chart text,#chart .month,#chart .point text { font-size: 16px }
+  #chart { min-height: 210px }
+  .plan li { padding: 0 }
+  .plan li::before { position: static; margin-bottom: 5px }
+  .plan li::before { width: 1.5em; height: 1.5em }
+}
+@media (max-width: 14em) {
+  :root { --header: 84px }
+  .topbar { flex-wrap: wrap; align-content: center; gap: 0 8px }
+  .date { max-width: none; order: 3; width: 100% }
+  .switch { flex-direction: column }
+  .switch span { width: 100% }
+  h1 { font-size: 1.45rem }
+  nav.open { grid-template-columns: 1fr }
+  #menu { margin-left: auto }
+  .scale { font-size: .68rem }
+  .primary { text-align: center }
+  .overview,.panel,.decision { overflow-wrap: anywhere }
+}
+/* Смена и штат. Шкала часов остаётся общей для всех сценариев. */
+.staff #count { min-width: 2.1ch }
+.staff .ticks { margin-inline: 12px }
+.staff .ticks span { flex: 0 0 2ch; margin-inline: -1ch; white-space: nowrap }
+.staff .ticks .selected { color: var(--berry); font-weight: 750 }
+.staff .status-line { align-items: baseline; margin-top: 16px }
+.staff #margin { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.03em }
+.staff #util { color: var(--state) }
+.staff .capacity { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 16px }
+.staff .capacity-head { gap: 4px; flex-wrap: wrap; align-items: baseline }
+.staff .capacity-head > span:last-child { white-space: nowrap; margin-left: auto }
+.staff #capacity-math { color: var(--text); font-size: .875rem }
+.staff #capacity { font-size: 1.25rem; letter-spacing: -.02em }
+.staff .meter { height: 14px; margin-block: 10px }
+.staff .meter span {
+  position: absolute; inset-block: 0;
+  left: min(var(--available), var(--target));
+  width: max(calc(var(--available) - var(--target)), calc(var(--target) - var(--available)));
+  background: repeating-linear-gradient(-45deg, var(--state) 0 2px, white 2px 5px);
+}
+.staff .meter em { box-shadow: none; background: transparent }
+.staff .meter em::before {
+  content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: var(--ink);
+  outline: 1px solid white;
+}
+.staff #target { font-size: .875rem; font-weight: 650 }
+@media (prefers-reduced-motion:no-preference) {
+  .staff:not(:has(:focus-visible)) :is(.status-line,#util,.ticks span) { transition: color .16s ease }
+  .staff:not(:has(:focus-visible)) .meter i { transition: background-color .16s ease }
+}
+@media (max-width: 35em) {
+  .staff #margin { font-size: 1.25rem }
+  .staff .results { grid-template-columns: 1.08fr 1fr 1.08fr }
+  .staff .results dt { font-size: .8125rem; line-height: 1.25 }
+  .staff .capacity-head { font-size: .875rem }
+  .staff #capacity-math { font-size: .8125rem }
+  .staff #capacity { font-size: 1.125rem }
+  .staff #scenario-note { min-height: 3em }
+}
+@media (max-width: 22.4375em) {
+  .staff #capacity-math { display: none }
+  .staff .ticks span:nth-child(even) { display:none }
+}
+@media (max-width: 18em) {
+  .staff .results { grid-template-columns: 1fr }
+  .staff #target { position: static; transform: none; white-space: normal; text-align: center }
+  .staff .scale { gap: 4px }
+}
+
+/* Обзор. Одна строка показателей без дополнительных панелей. */
+.overview-data { display:flex; align-items:baseline; margin: 21px 0 23px; gap: 6% }
+.overview-data > div { display: flex; flex-direction: column-reverse; gap: 4px }
+.overview-data dt { font-size: .875rem; line-height: 1.36; letter-spacing: -.01em }
+.overview-data dd { font-size: 1.7rem; font-weight: 640; letter-spacing: -.034em; line-height: 1.16; white-space: nowrap }
+.overview-data [data-median] { color: var(--berry) }
+.roster-row { min-height: 42px }
+.roster-note { font-size: .875rem; line-height: 1.4 }
+#chart > div { min-width:0 }
+.flow-kpis .plot.hot { color: var(--hot) }
+#chart .metric { color: var(--text) }
+#chart .metric b { color: var(--ink) }
+#chart .point text { paint-order: stroke; stroke: white; stroke-width: 4px; stroke-linejoin: round }
+#chart .picked text { fill: currentColor }
+#chart .month { font-size: .8125rem }
+#chart .point .halo { fill: currentColor }
+#chart .gridline:first-child { stroke-dasharray: none }
+.traffic figcaption { line-height: 1.45 }
+.team-summary { display: block; margin-block: 3px }
+#shift-average { display: block; margin-top: 3px; color:var(--text); font-weight: 450; font-size: .875rem }
+#shift-average b { color:var(--ink); font-size: 1rem }
+#team-count { color: var(--text); font-weight: 450 }
+#contractor summary { gap: 10px }
+#contractor summary > :first-child { align-self: flex-start; margin-top:5px }
+#rates div { margin-top: 9px }
+#compare-bars { margin-block: 19px }
+#compare-bars div { display:grid; grid-template-columns: 9.5rem minmax(0,1fr); gap: 12px; align-items:center; margin-top: 10px }
+#compare-bars dt { font-size: .9375rem; color: var(--ink) }
+#compare-bars dd { display: grid; grid-template-columns: minmax(0,1fr) 2.8rem; align-items:center; gap: 10px; text-align:right; font-size: 1.125rem }
+#compare-bars .warm { color: var(--berry); --series:var(--berry) }
+#compare-bars .hot { --series:var(--hot) }
+#compare-bars .bar { height: 12px }
+#conversion-note b { color:var(--ink); white-space: nowrap; font-weight: 600 }
+.decision { gap: 6% }
+.decision h3 { font-size: 1rem; font-weight:600; color: #ffdaaa; margin: 18px 0 5px }
+.decision h2 { margin: 0 0 16px }
+.decision p { font-size: .9375rem }
+.decision .plan { align-self: center }
+.decision details { margin-top: 8px }
+#decision summary { color:white }
+@media (max-width:76.25em) {
+  .overview-data { gap: 4%; margin: 17px 0 20px }
+  .overview-data dd { font-size:1.5rem }
+  .overview-data dt { font-size:.8125rem }
+  .roster-note { font-size: .8125rem }
+  #compare-bars div { grid-template-columns: 8.5rem 1fr; gap:6px }
+  #compare-bars dt { font-size: .875rem }
+}
+@media (max-width:62.5em) {
+  .overview-data { gap: 10px; justify-content: space-between }
+  .overview-data dd { font-size: 1.375rem }
+  .roster-row { min-height: 39px }
+  .decision { gap: 28px }
+}
+@media (max-width:56.25em) {
+  .overview-data { display: grid; grid-template-columns: max-content 1fr; gap: 8px 15px }
+  .overview-data div { display: contents }
+  .overview-data dd { grid-column:1; grid-row: auto; font-size:1.2rem }
+  .overview-data dt { grid-column:2; align-self:center; font-size:.875rem }
+  .overview-data { grid-auto-flow: dense; align-items:baseline }
+  .overview-data dt,.lead p,.roster-note { text-wrap:balance }
+  .overview-data br { display:none }
+  .roster-row { min-height: 0 }
+  .decision { gap: 14px }
+  #compare-bars div { display:block }
+  .comparison { padding-left: 20px }
+}
+@media (max-width:45em) {
+  #compare-bars div { display:grid; grid-template-columns: 8.5rem 1fr }
+  .comparison { padding-left:0 }
+  .roster-row { min-height: 38px }
+  .roster-note { margin-top: 10px }
+  .overview-data { margin: 16px 0 20px; gap: 8px 14px }
+}
+@media (max-width:39em) {
+  .flow-kpis { grid-template-columns:minmax(0,1fr); gap:14px }
+  .flow-kpis > div + div { border:0; border-top: 1px solid var(--line); padding:14px 0 0 }
+  .flow-kpis > div { display:grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 6px }
+  .plot { grid-column:1/-1; height: 8.125em; margin-top:0 }
+  #chart .key { font-size:.875rem; align-items:baseline; line-height:1.35; max-width: 17ch }
+  .metric { display:block; text-align: right }
+  #chart .metric b { font-size:1.5rem; display:block; margin:0 }
+  #chart .metric span { font-size: .8125rem; display:block }
+  .overview-data dt { font-size:.8125rem }
+  .overview-data dd { font-size:1.1875rem }
+  .decision p { font-size:.875rem }
+  .decision h3 { font-size:.9375rem }
+  .median b { font-size:1.25rem }
+}
+@media (max-width:35em) {
+  .roster-row { min-height: 0 }
+  #compare-bars dt { font-size:.8125rem }
+  #compare-bars div { grid-template-columns: 7.6rem minmax(0,1fr) }
+  #compare-bars dd { gap:5px; font-size:1rem; grid-template-columns:minmax(0,1fr) 2.35rem }
+  .overview-data { column-gap:12px }
+  #shift-average { font-size:.8125rem }
+}
+@media (max-width:18em) {
+  #compare-bars div { display:block }
+  .overview-data { display:flex; flex-direction:column; gap: 15px }
+  .overview-data > div { display:flex }
+  .flow-kpis > div { display:block }
+  .metric { text-align:left }
+  #chart .key { max-width:none }
+  #chart .month { font-size: 15px }
+  .plot { font-size:18px; height:160px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not(:has(:focus-visible)) .guide,html:not(:has(:focus-visible)) .halo { transition:opacity .16s ease }
+  .point { transition:fill .16s ease }
+  .switch span { transition:background-color .16s ease,color .16s ease, box-shadow .16s ease }
+  nav a::after { transition:transform .16s var(--ease); transform:scaleX(1) }
+  nav a:not([aria-current])::after { content:''; position:absolute; inset:auto 0 -1px; height:3px; background:var(--berry); transform:scaleX(0) }
+  summary:not(:focus-visible) .arrow { transition:transform .18s var(--ease) }
+  html:has(:focus-visible) *, html:has(:focus-visible) *::after { transition-duration:0s !important }
+  details[open]:has(summary:focus:not(:focus-visible)) > :not(summary) { animation: reveal .16s var(--ease) }
+  @keyframes reveal { from { transform:translateY(-3px); opacity:.82 } to { transform:none; opacity:1 } }
+}
